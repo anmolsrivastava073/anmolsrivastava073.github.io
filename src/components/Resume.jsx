@@ -102,36 +102,47 @@ function Resume() {
             <span className="font-mono text-xs text-zinc-500">{certDetails.length} Credentials</span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {certDetails.map((cert, index) => (
-              <div
-                key={index}
-                onClick={() => openModal(cert.img, cert.title)}
-                className="p-3 rounded-lg bg-[#121215] border border-zinc-800 hover:border-indigo-500/60 transition-colors cursor-pointer group flex flex-col justify-between"
-              >
-                <div className="relative aspect-[4/3] rounded overflow-hidden bg-white p-2 flex items-center justify-center mb-3">
-                  <img
-                    src={cert.img}
-                    className="w-full h-full object-contain filter group-hover:scale-105 transition-transform duration-300"
-                    alt={cert.title}
-                  />
-                  <div className="absolute inset-0 bg-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <span className="px-2 py-1 rounded bg-zinc-950 text-indigo-400 font-mono text-[10px] font-bold border border-indigo-500/40">
-                      VIEW
-                    </span>
-                  </div>
-                </div>
+          <div className="overflow-hidden py-1 [container-type:inline-size]">
+            <motion.div
+              className="flex w-max"
+              animate={{ x: ['0%', '-50%'] }}
+              transition={{ duration: certDetails.length * 4, ease: 'linear', repeat: Infinity }}
+            >
+              {[...certDetails, ...certDetails].map((cert, index) => (
+                <div
+                  key={index}
+                  aria-hidden={index >= certDetails.length}
+                  className="shrink-0 pr-4 w-[calc((100cqw+1rem)/2)] sm:w-[calc((100cqw+1rem)/3)] lg:w-[calc((100cqw+1rem)/4)]"
+                >
+                  <div
+                    onClick={() => openModal(cert.img, cert.title)}
+                    className="p-3 rounded-lg bg-[#121215] border border-zinc-800 hover:border-indigo-500/60 transition-colors cursor-pointer group flex flex-col justify-between h-full"
+                  >
+                    <div className="relative aspect-[4/3] rounded overflow-hidden bg-white p-2 flex items-center justify-center mb-3">
+                      <img
+                        src={cert.img}
+                        className="w-full h-full object-contain filter group-hover:scale-105 transition-transform duration-300"
+                        alt={cert.title}
+                      />
+                      <div className="absolute inset-0 bg-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span className="px-2 py-1 rounded bg-zinc-950 text-indigo-400 font-mono text-[10px] font-bold border border-indigo-500/40">
+                          VIEW
+                        </span>
+                      </div>
+                    </div>
 
-                <div>
-                  <h5 className="font-bold text-xs text-zinc-200 group-hover:text-indigo-400 transition-colors line-clamp-1">
-                    {cert.title}
-                  </h5>
-                  <div className="text-[10px] font-mono text-zinc-500 mt-1">
-                    {cert.issuer}
+                    <div>
+                      <h5 className="font-bold text-xs text-zinc-200 group-hover:text-indigo-400 transition-colors line-clamp-1">
+                        {cert.title}
+                      </h5>
+                      <div className="text-[10px] font-mono text-zinc-500 mt-1">
+                        {cert.issuer}
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </motion.div>
           </div>
         </div>
 
