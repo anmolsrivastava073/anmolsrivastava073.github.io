@@ -1,127 +1,169 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useState, useMemo } from 'react'
+import { motion } from 'framer-motion'
+import { FaMagnifyingGlass } from 'react-icons/fa6'
 import { skills } from '../data/portfolioData'
-import { FaJava } from 'react-icons/fa'
-import {
-  SiJavascript, SiTypescript, SiCplusplus, SiPython, SiReact, SiHtml5, SiCss,
-  SiTailwindcss, SiFramer, SiNodedotjs, SiSpringboot, SiFlask, SiMysql, SiFirebase,
-  SiGithub, SiIntellijidea, SiGooglecloud, SiVercel, SiRender
-} from 'react-icons/si'
-import { TbApi } from 'react-icons/tb'
-import { VscVscode } from 'react-icons/vsc'
-import { Database, Bot } from 'lucide-react'
+import { ScrollReveal } from '../utils/animations.jsx'
 
-const skillIcons = {
-  Java: FaJava,
-  JavaScript: SiJavascript,
-  TypeScript: SiTypescript,
-  'C++': SiCplusplus,
-  Python: SiPython,
-  SQL: Database,
-  React: SiReact,
-  HTML5: SiHtml5,
-  CSS3: SiCss,
-  'Tailwind CSS': SiTailwindcss,
-  'Framer Motion': SiFramer,
-  'Node.js': SiNodedotjs,
-  'Spring Boot': SiSpringboot,
-  Flask: SiFlask,
-  MySQL: SiMysql,
-  Firebase: SiFirebase,
-  'REST APIs': TbApi,
-  'Git/GitHub': SiGithub,
-  Render: SiRender,
-  'VS Code': VscVscode,
-  'IntelliJ IDEA': SiIntellijidea,
-  'Google Cloud': SiGooglecloud,
-  Vercel: SiVercel,
-  'LLM APIs': Bot,
+const SKILL_USAGE = {
+  Java: 'Core backend development, Spring Boot microservices, data structures and algorithms.',
+  JavaScript: 'Full-stack application development, asynchronous web runtime, DOM architectures.',
+  TypeScript: 'Strictly typed React clients, interface definitions, compiler-assisted safety.',
+  'C++': 'Foundational systems programming, object-oriented concepts, algorithm optimization.',
+  Python: 'Civic document automation, Flask web services, backend data pipelines.',
+  SQL: 'Relational database querying, multi-table joins, indexing, and schema design.',
+  React: 'Reactive component architectures, custom hooks, state coordination (Jan-Adhikar, UniNav, Veritas, Verdian).',
+  HTML5: 'Semantic markup standards, accessibility structures, canvas and modern APIs.',
+  CSS3: 'Modern CSS Grid, Flexbox layouts, responsive design, fluid typography.',
+  'Tailwind CSS': 'Utility-first layout engineering, design systems, and tokenized styling.',
+  'Framer Motion': 'Fluid interaction physics, layout animations, and gesture feedback.',
+  'Spring Boot': 'Enterprise-grade REST APIs, dependency injection, service layers, and transactional endpoints.',
+  'Node.js': 'Server-side JavaScript runtimes, API microservices, package workflows.',
+  Flask: 'Lightweight Python web services, quick API prototyping, and AI integration.',
+  MySQL: 'Relational database management, relational integrity, foreign key relations, optimization.',
+  Firebase: 'Real-time database sync, cloud authentication, and serverless events.',
+  'REST APIs': 'Stateless HTTP architectures, standard JSON contracts, client-server decoupling.',
+  'Git/GitHub': 'Distributed version control, branch management, collaborative pull requests, 2,337+ commits.',
+  Render: 'Cloud web service deployments, continuous integration, backend hosting.',
+  'VS Code': 'Primary development environment for frontend and modern web engineering.',
+  'IntelliJ IDEA': 'Primary IDE for Java enterprise development, Spring Boot debugging, and profiling.',
+  'Google Cloud': 'Cloud infrastructure, developer tooling, and cloud deployment pipelines.',
+  Vercel: 'Production edge deployments, automated Git-integrated staging, CDN delivery.',
+  'LLM APIs': 'Large language model inference pipelines, prompt engineering, and conversational integration.',
 }
 
-function Skills() {
-  const [selectedCategory, setSelectedCategory] = useState('All')
+export default function Skills() {
+  const [activeHover, setActiveHover] = useState(null)
+  const [search, setSearch] = useState('')
 
-  const categories = ['All', ...skills.map(s => s.category)]
+  const allItems = useMemo(() => {
+    return skills.flatMap((cat) =>
+      cat.items.map((item) => ({
+        name: item,
+        category: cat.category,
+      }))
+    )
+  }, [])
 
-  const visibleGroups = selectedCategory === 'All'
-    ? skills
-    : skills.filter(g => g.category === selectedCategory)
+  const filteredItems = useMemo(() => {
+    const q = search.trim().toLowerCase()
+    if (!q) return allItems
+    return allItems.filter((i) => i.name.toLowerCase().includes(q))
+  }, [search, allItems])
 
   return (
-    <section id="skills" className="py-28 px-6 border-t border-zinc-800 bg-[#050507]">
-      <div className="max-w-6xl mx-auto">
+    <section id="skills" className="relative w-full py-28 sm:py-36 px-6 sm:px-10 lg:px-16 border-b border-white/[0.08]">
+      <div className="max-w-7xl mx-auto">
+        <ScrollReveal>
+          {/* Section Supertitle */}
+          <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 mb-12 sm:mb-16">
+            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#2997ff]">
+              04 / Capabilities &amp; Technical Map
+            </span>
+            <span className="font-mono text-xs text-[#86868b]">
+              Languages &middot; Frameworks &middot; Cloud
+            </span>
+          </div>
 
-        {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6">
-          <div>
-            <div className="text-xs uppercase tracking-wider text-zinc-500 mb-2">
-              Skills
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+                A disciplined technical matrix across full-stack systems.
+              </h2>
+              <p className="mt-3 text-base text-[#86868b] leading-relaxed">
+                Technologies applied in real production builds, open source repositories, and campus platforms.
+              </p>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-100">
-              Things I work with
-            </h2>
-            <p className="text-sm text-zinc-400 mt-2 max-w-lg">
-              Languages, frameworks, and tools. Some better than others — I'm honest about it.
-            </p>
+
+            {/* Quick Search Filter */}
+            <div className="relative min-w-[240px]">
+              <FaMagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-[#86868b]" />
+              <input
+                type="text"
+                placeholder="Filter capabilities..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="w-full rounded-full border border-white/[0.1] bg-white/[0.04] py-2 pl-9 pr-4 font-mono text-xs text-white placeholder-[#6e6e73] outline-none transition-all focus:border-[#2997ff] focus:bg-black/60"
+              />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono text-[#86868b] hover:text-white"
+                >
+                  CLEAR
+                </button>
+              )}
+            </div>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-2 self-start">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 text-xs border rounded-full transition-all duration-200 ${
-                  selectedCategory === cat
-                    ? 'border-indigo-500 bg-indigo-500/20 text-indigo-300 font-semibold'
-                    : 'border-zinc-800 text-zinc-400 hover:text-zinc-200 bg-[#121215]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+          {/* Categorized Typography Lanes */}
+          <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+            {skills.map((cat, idx) => {
+              const catItems = cat.items.filter((item) =>
+                search ? item.toLowerCase().includes(search.trim().toLowerCase()) : true
+              )
+              if (search && catItems.length === 0) return null
+
+              return (
+                <div
+                  key={cat.category}
+                  className="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start group"
+                >
+                  {/* Category Index & Label */}
+                  <div className="lg:col-span-3 flex lg:flex-col justify-between items-baseline lg:items-start gap-2">
+                    <span className="font-mono text-xs text-[#2997ff] font-semibold">
+                      0{idx + 1} / {cat.category.toUpperCase()}
+                    </span>
+                    <span className="font-mono text-[11px] text-[#86868b]">
+                      {cat.items.length} Technologies
+                    </span>
+                  </div>
+
+                  {/* Flowing Typography System */}
+                  <div className="lg:col-span-9 flex flex-wrap gap-2.5 sm:gap-3">
+                    {catItems.map((tech) => {
+                      const isHovered = activeHover === tech
+                      return (
+                        <div
+                          key={tech}
+                          onMouseEnter={() => setActiveHover(tech)}
+                          onMouseLeave={() => setActiveHover(null)}
+                          className={`relative rounded-xl sm:rounded-2xl border px-4 py-2.5 sm:px-5 sm:py-3 transition-all duration-200 cursor-default ${
+                            isHovered
+                              ? 'border-[#2997ff] bg-[#2997ff]/[0.08] text-white shadow-lg'
+                              : 'border-white/[0.08] bg-white/[0.02] text-[#d1d1d6] hover:border-white/[0.2] hover:text-white'
+                          }`}
+                        >
+                          <span className="text-base sm:text-lg font-semibold tracking-tight">
+                            {tech}
+                          </span>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              )
+            })}
           </div>
-        </div>
 
-        {/* Skill Groups */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={selectedCategory}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="space-y-8"
-          >
-            {visibleGroups.map((group) => (
-              <div key={group.category}>
-                <div className="text-[11px] uppercase tracking-widest text-zinc-500 mb-3 font-medium">
-                  {group.category}
-                </div>
-                <div className="flex flex-wrap gap-2.5">
-                  {group.items.map((skill) => {
-                    const Icon = skillIcons[skill]
-                    return (
-                      <motion.div
-                        key={skill}
-                        whileHover={{ scale: 1.06, y: -2 }}
-                        transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#121215] border border-zinc-800 hover:border-indigo-500/50 hover:bg-[#0e0e12] text-xs text-zinc-300 hover:text-white transition-colors shadow-sm"
-                      >
-                        {Icon && <Icon className="w-3.5 h-3.5 text-indigo-400 flex-shrink-0" />}
-                        <span>{skill}</span>
-                      </motion.div>
-                    )
-                  })}
-                </div>
-              </div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
-
+          {/* Active Skill Telemetry / Context Banner */}
+          <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#0c0c0e]/80 p-5 sm:p-6 backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#2997ff]">
+                Engineering Context &middot; {activeHover || 'Hover or touch any skill above'}
+              </span>
+              <p className="text-xs sm:text-sm text-[#a1a1a6]">
+                {activeHover
+                  ? SKILL_USAGE[activeHover] || 'Applied in production architectures.'
+                  : 'Every skill listed represents actual hours of architecture, debugging, and production code — no fake percentages or superficial badges.'}
+              </p>
+            </div>
+            <div className="font-mono text-xs text-[#86868b] shrink-0">
+              Total Stack: 25 Technologies
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   )
 }
-
-export default Skills

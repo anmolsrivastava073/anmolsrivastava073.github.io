@@ -1,153 +1,144 @@
-import { useRef } from 'react'
-import { motion, useScroll } from 'framer-motion'
-import { FaBriefcase, FaGraduationCap, FaCalendar, FaLocationDot } from 'react-icons/fa6'
+import { motion } from 'framer-motion'
+import { FaArrowUpRightFromSquare, FaLocationDot } from 'react-icons/fa6'
 import { experience, education } from '../data/portfolioData'
+import { ScrollReveal } from '../utils/animations.jsx'
 
-function Experience() {
-  const containerRef = useRef(null)
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start center', 'end center']
-  })
-
+export default function Experience() {
   return (
-    <section id="experience" ref={containerRef} className="py-28 px-6 border-t border-zinc-800 bg-[#050507] relative">
-      <div className="max-w-5xl mx-auto">
-        
-        {/* Section Header */}
-        <div className="mb-14 text-center">
-          <div className="text-xs uppercase tracking-wider text-zinc-500 mb-2">
-            Where I've been
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-100">
-            Experience & Education
-          </h2>
-          <p className="text-sm text-zinc-400 mt-2 max-w-md mx-auto">
-            Places I've worked, contributed to, and studied at.
-          </p>
-        </div>
-
-        {/* Timeline Container */}
-        <div className="relative">
-          
-          {/* Scroll Progress Line */}
-          <div className="hidden md:block absolute left-8 top-4 bottom-4 w-px bg-zinc-800">
-            <motion.div
-              style={{ scaleY: scrollYProgress, transformOrigin: 'top' }}
-              className="absolute inset-0 w-px bg-indigo-500 shadow-[0_0_10px_#6366f1]"
-            />
+    <section id="experience" className="relative w-full py-28 sm:py-36 px-6 sm:px-10 lg:px-16 border-b border-white/[0.08]">
+      <div className="max-w-7xl mx-auto">
+        <ScrollReveal>
+          {/* Section Supertitle */}
+          <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 mb-12 sm:mb-16">
+            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#2997ff]">
+              03 / Visual History &amp; Experience
+            </span>
+            <span className="font-mono text-xs text-[#86868b]">
+              Timeline &middot; Leadership &middot; Academics
+            </span>
           </div>
 
-          <div className="space-y-12">
+          <div className="max-w-3xl mb-16">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+              Leadership, open source programs, and academic foundation.
+            </h2>
+          </div>
 
-            {/* Experience */}
-            <div>
-              <div className="flex items-center gap-3 mb-6 md:pl-20">
-                <div className="p-2 rounded bg-indigo-500/10 border border-indigo-500/30 text-indigo-400">
-                  <FaBriefcase className="w-4 h-4" />
-                </div>
-                <h3 className="text-sm uppercase tracking-wider text-zinc-200 font-bold">
-                  Work & Open Source
-                </h3>
+          {/* Structured Visual History Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            {/* Leadership & Experience Column */}
+            <div className="lg:col-span-7">
+              <div className="flex items-center justify-between border-b border-white/[0.1] pb-3 mb-8">
+                <span className="font-mono text-xs uppercase tracking-wider text-white font-semibold">
+                  Technical Leadership &amp; Open Source
+                </span>
+                <span className="font-mono text-[11px] text-[#86868b]">3 Roles</span>
               </div>
 
-              <div className="space-y-6 md:pl-20">
+              <div className="relative border-l border-white/[0.12] ml-4 pl-6 sm:pl-8 space-y-12">
                 {experience.map((item, idx) => (
-                  <motion.div
-                    key={`exp-${idx}`}
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: idx * 0.1 }}
-                    className="p-6 bg-[#121215] relative overflow-hidden group border border-zinc-800 hover:border-indigo-500/50 rounded-lg transition-colors"
-                  >
-                    <div className="hidden md:block absolute -left-[53px] top-8 w-3.5 h-3.5 rounded-full bg-[#050507] border-2 border-indigo-500 z-20 group-hover:scale-125 transition-transform" />
+                  <div key={item.title} className="relative group">
+                    {/* Active/History Dot */}
+                    <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#060608] border-2 border-[#2997ff]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#2997ff]" />
+                    </div>
 
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
-                      <div className="flex items-center gap-4">
+                    <div className="flex items-start gap-4">
+                      {/* Organization Mark */}
+                      <div className="h-12 w-12 shrink-0 rounded-xl border border-white/[0.12] bg-[#121214] p-2 flex items-center justify-center">
                         <img
                           src={item.image}
-                          className="w-14 h-14 object-contain rounded-md bg-[#09090b] p-1.5 border border-zinc-800"
                           alt={item.title}
+                          className="h-full w-full object-contain"
+                          loading="lazy"
                         />
-                        <div>
-                          <h4 className="text-xl font-bold text-zinc-100 group-hover:text-indigo-400 transition-colors">
-                            {item.title}
-                          </h4>
-                          <p className="text-sm text-emerald-400 mt-0.5 font-medium">
-                            {item.role}
-                          </p>
-                        </div>
                       </div>
 
-                      <div className="flex items-center gap-2 text-xs text-zinc-400 bg-[#09090b] px-3 py-1.5 rounded border border-zinc-800 self-start md:self-auto">
-                        <FaCalendar className="text-indigo-400 text-[11px]" />
-                        <span>{item.desc}</span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-[#2997ff] transition-colors">
+                            {item.title}
+                          </h3>
+                          <span className="font-mono text-xs text-[#86868b]">
+                            {item.desc}
+                          </span>
+                        </div>
+
+                        {/* Hierarchy: role -> organization -> period */}
+                        <div className="mt-1 font-mono text-xs text-[#2997ff] font-medium">
+                          {item.role}
+                        </div>
+
+                        {/* Nested Sub-roles if available (e.g. AWS SBG promotion) */}
+                        {item.roles && item.roles.length > 1 && (
+                          <div className="mt-4 pt-3 border-t border-white/[0.06] space-y-2">
+                            {item.roles.map((r) => (
+                              <div
+                                key={r.role}
+                                className="flex items-center justify-between text-xs font-mono"
+                              >
+                                <span className={r.active ? 'text-white font-medium' : 'text-[#86868b]'}>
+                                  {r.role}
+                                </span>
+                                <span className="text-[#6e6e73] text-[11px]">{r.desc}</span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
 
-            {/* Education */}
-            <div className="pt-6">
-              <div className="flex items-center gap-3 mb-6 md:pl-20">
-                <div className="p-2 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
-                  <FaGraduationCap className="w-4 h-4" />
-                </div>
-                <h3 className="text-sm uppercase tracking-wider text-zinc-200 font-bold">
-                  Education
-                </h3>
+            {/* Academic Foundation Column */}
+            <div className="lg:col-span-5">
+              <div className="flex items-center justify-between border-b border-white/[0.1] pb-3 mb-8">
+                <span className="font-mono text-xs uppercase tracking-wider text-white font-semibold">
+                  Academic Foundation
+                </span>
+                <span className="font-mono text-[11px] text-[#86868b]">2 Institutions</span>
               </div>
 
-              <div className="space-y-6 md:pl-20">
-                {education.map((item, idx) => (
-                  <motion.div
-                    key={`edu-${idx}`}
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: idx * 0.1 }}
-                    className="p-6 bg-[#121215] relative overflow-hidden group border border-zinc-800 hover:border-cyan-500/50 rounded-lg transition-colors"
+              <div className="space-y-8">
+                {education.map((edu) => (
+                  <div
+                    key={edu.title}
+                    className="p-6 rounded-2xl border border-white/[0.08] bg-[#0c0c0e]/60 transition-colors hover:border-white/[0.18]"
                   >
-                    <div className="hidden md:block absolute -left-[53px] top-8 w-3.5 h-3.5 rounded-full bg-[#050507] border-2 border-cyan-500 z-20 group-hover:scale-125 transition-transform" />
-
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
-                      <div className="flex items-center gap-4">
+                    <div className="flex items-start gap-4">
+                      <div className="h-12 w-12 shrink-0 rounded-xl border border-white/[0.12] bg-[#121214] p-2 flex items-center justify-center">
                         <img
-                          src={item.image}
-                          className="w-14 h-14 object-contain rounded-md bg-white p-1 border border-zinc-800"
-                          alt={item.title}
+                          src={edu.image}
+                          alt={edu.title}
+                          className="h-full w-full object-contain"
+                          loading="lazy"
                         />
-                        <div>
-                          <h4 className="text-xl font-bold text-zinc-100 group-hover:text-cyan-400 transition-colors">
-                            {item.title}
-                          </h4>
-                          <p className="text-xs text-zinc-400 flex items-center gap-1.5 mt-0.5">
-                            <FaLocationDot className="text-indigo-400 text-[11px]" />
-                            <span>{item.location}</span>
-                          </p>
-                        </div>
                       </div>
 
-                      <div className="text-xs text-zinc-400 bg-[#09090b] px-3 py-1.5 rounded border border-zinc-800 max-w-sm text-left md:text-right self-start md:self-auto">
-                        {item.desc}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#86868b] mb-1">
+                          <FaLocationDot className="text-[10px] text-[#2997ff]" />
+                          <span>{edu.location}</span>
+                        </div>
+
+                        <h3 className="text-base sm:text-lg font-bold text-white">
+                          {edu.title}
+                        </h3>
+
+                        <p className="mt-1 text-xs text-[#a1a1a6] leading-relaxed">
+                          {edu.desc}
+                        </p>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
-
           </div>
-
-        </div>
-
+        </ScrollReveal>
       </div>
     </section>
   )
 }
-
-export default Experience

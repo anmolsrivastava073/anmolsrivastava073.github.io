@@ -1,65 +1,63 @@
 import { useState, useEffect } from 'react'
+import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion'
+import Preloader from './components/Preloader'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Experience from './components/Experience'
-import Contributions from './components/Contributions' // Renamed component
 import Skills from './components/Skills'
 import Projects from './components/Projects'
+import Contributions from './components/Contributions'
 import Resume from './components/Resume'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import AmbientCanvas from './components/AmbientCanvas'
 import CommandPalette from './components/CommandPalette'
-import MacCursor from './components/MacCursor'
-import Preloader from './components/Preloader'
-import { AnimatePresence } from 'framer-motion'
 
 function App() {
-  const [paletteOpen, setPaletteOpen] = useState(false)
-  const [loading, setLoading] = useState(true)
+  const [showPreloader, setShowPreloader] = useState(true)
+  const [cmdOpen, setCmdOpen] = useState(false)
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    restDelta: 0.001,
+  })
 
-  // Listen for Cmd+K / Ctrl+K
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault()
-        setPaletteOpen(prev => !prev)
-      }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    document.body.style.overflow = ''
+    document.documentElement.style.overflow = ''
   }, [])
 
   return (
     <>
-      <MacCursor />
-
       <AnimatePresence>
-        {loading && <Preloader onDone={() => setLoading(false)} />}
+        {showPreloader && (
+          <Preloader onComplete={() => setShowPreloader(false)} />
+        )}
       </AnimatePresence>
-      <AmbientCanvas />
 
-      {/* Quick Search / Command Dialog */}
-      <CommandPalette
-        isOpen={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-      />
+      <div className="relative min-h-screen w-full overflow-x-hidden antialiased bg-[#060608] text-[#f5f5f7] selection:bg-[#2997ff] selection:text-white">
+        {/* Editorial Hairline Top Scroll Progress Bar */}
+        <motion.div
+          className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-gradient-to-r from-[#2997ff] via-white to-[#2997ff]"
+          style={{ scaleX }}
+        />
 
-      <div className="min-h-screen flex flex-col relative z-10">
-        <Navbar onOpenPalette={() => setPaletteOpen(true)} />
-        
-        <main className="flex-grow">
-          <Hero ready={!loading} />
+        <CommandPalette open={cmdOpen} setOpen={setCmdOpen} />
+        <Navbar onOpenCommand={() => setCmdOpen(true)} />
+
+        {/* Structured Editorial Architecture */}
+        <main className="relative z-10 w-full flex flex-col">
+          <Hero />
           <About />
           <Experience />
-          <Contributions />
           <Skills />
           <Projects />
+          <Contributions />
           <Resume />
           <Contact />
         </main>
-        
+
         <Footer />
       </div>
     </>

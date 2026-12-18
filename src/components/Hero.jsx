@@ -1,153 +1,232 @@
-import { useRef, useState, useEffect } from 'react'
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
-import { FaGithub, FaRocket, FaEnvelope, FaLocationDot } from 'react-icons/fa6'
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import {
+  FaArrowRight,
+  FaArrowDown,
+  FaCodeCommit,
+  FaLayerGroup,
+  FaLocationDot,
+  FaGithub,
+  FaLinkedin,
+} from 'react-icons/fa6'
+import { scrollToId } from '../utils/animations.jsx'
 
-const TYPING_TITLES = [
-  'Full Stack Web Developer',
-  'Java & Spring Boot Specialist',
-  'React & Modern Frontend Engineer',
-  'CS Undergrad @ Manipal University Jaipur'
-]
-
-function Hero({ ready }) {
-  const heroRef = useRef(null)
-  const [titleIndex, setTitleIndex] = useState(0)
-
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start']
-  })
-
-  // Scroll animations (fade/move out when scrolling down)
-  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '15%'])
-
-  // Elegant interval-based cycling
-  useEffect(() => {
-    const intervalId = setInterval(() => {
-      setTitleIndex((prev) => (prev + 1) % TYPING_TITLES.length)
-    }, 3500)
-
-    return () => clearInterval(intervalId)
-  }, [])
+export default function Hero() {
+  const [photoFocus, setPhotoFocus] = useState('stage') // 'stage' | 'portrait'
 
   return (
     <section
       id="hero"
-      ref={heroRef}
-      className="min-h-screen w-full flex items-center justify-center relative overflow-hidden bg-[#050507] pt-28 pb-20 px-6"
+      className="relative min-h-[92vh] w-full pt-28 sm:pt-36 pb-20 px-6 sm:px-10 lg:px-16 overflow-hidden border-b border-white/[0.08]"
     >
-      {/* LAYER 1: The Image */}
-      <motion.div
-        style={{
-          y: bgY,
-          WebkitMaskImage: 'linear-gradient(to right, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.1) 100%)',
-          maskImage: 'linear-gradient(to right, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.1) 100%)'
-        }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.8 }} // Background fades in first
-        className="absolute inset-0 w-full h-full z-0"
-      >
-        <img
-          src="/photos/front.png"
-          alt="Presentation Background"
-          className="w-full h-full object-cover object-center blur-[3px] brightness-[1.3] contrast-125" 
-        />
-      </motion.div>
+      {/* Background Architectural Grid Lines */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <div className="absolute left-6 sm:left-10 lg:left-16 top-0 bottom-0 w-[1px] bg-white/[0.04]" />
+        <div className="absolute right-6 sm:right-10 lg:right-16 top-0 bottom-0 w-[1px] bg-white/[0.04]" />
+        <div className="absolute top-1/3 left-0 right-0 h-[1px] bg-white/[0.03]" />
+      </div>
 
-      {/* LAYER 2: The Dark Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#050507]/60 via-transparent to-[#050507]/60 z-[1]" />
-
-      {/* LAYER 3: The Content */}
-      <div className="max-w-4xl mx-auto w-full relative z-10 text-center flex flex-col items-center">
-        
-        {/* Outer motion.div handles the scroll away animations */}
+      <div className="relative z-10 max-w-7xl mx-auto flex flex-col justify-between">
+        {/* Top Editorial Metadata Strip */}
         <motion.div
-          style={{ y: textY, opacity }}
-          className="w-full flex flex-col items-center"
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tracking-wider text-[#86868b] uppercase border-b border-white/[0.08] pb-4 mb-10 sm:mb-14"
         >
-          {/* Inner motion.div handles the SLOW SIMULTANEOUS fade-in on load */}
+          <div className="flex items-center gap-2">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
+            <span className="text-white font-medium">Open to opportunities</span>
+            <span className="text-white/20">/</span>
+            <span>Jaipur, Rajasthan, India</span>
+          </div>
+
+          <div className="hidden md:flex items-center gap-4 text-[#86868b]">
+            <span>CS Undergrad (2025–2029)</span>
+            <span className="text-white/20">/</span>
+            <span>Manipal University Jaipur</span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="text-[#2997ff]">Index: 2026.01</span>
+          </div>
+        </motion.div>
+
+        {/* Asymmetric Typography & Narrative Block */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+          {/* Main Giant Typographic Name */}
+          <div className="lg:col-span-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="font-mono text-xs sm:text-sm uppercase tracking-[0.25em] text-[#2997ff] mb-2">
+                Software Engineering &amp; Modern Systems
+              </div>
+              <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-[7.25rem] font-black tracking-tighter leading-[0.92] text-white">
+                ANMOL
+                <br />
+                <span className="text-[#8e8e93] hover:text-white transition-colors duration-300">
+                  SRIVASTAVA
+                </span>
+                <span className="text-[#2997ff]">.</span>
+              </h1>
+            </motion.div>
+          </div>
+
+          {/* Offset Editorial Thesis Paragraph */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ 
-              duration: 1.4,    // Slow 2-second fade in
-              delay: 0.1,     // Wait almost a second so the background is seen first
-              ease: 'easeOut'
-            }}
-            className="w-full flex flex-col items-center"
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-4 lg:pb-3 space-y-4"
           >
-            
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#121215]/80 border border-zinc-700 text-xs mb-8 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-zinc-200">Open to opportunities</span>
-              <span className="text-zinc-600">|</span>
-              <span className="text-zinc-400 flex items-center gap-1">
-                <FaLocationDot className="text-indigo-400 text-[10px]" />
-                Jaipur, India
-              </span>
-            </div>
+            <p className="text-base sm:text-lg text-[#a1a1a6] leading-relaxed">
+              Second-year Computer Science student at{' '}
+              <strong className="text-white font-semibold">Manipal University Jaipur</strong>.
+              I build reliable software with clean architecture and scalable code — focused on{' '}
+              <span className="text-white font-medium">Java &amp; Spring Boot</span> for backend systems and{' '}
+              <span className="text-[#2997ff] font-medium">React &amp; TypeScript</span> for responsive client interfaces.
+            </p>
 
-            <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter text-zinc-100 leading-none mb-1">
-              ANMOL
-            </h1>
-            
-            <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter text-zinc-400 leading-none mb-6">
-              SRIVASTAVA<span className="text-indigo-500">.</span>
-            </h1>
-
-            {/* Premium Vertical Slide & Fade Animation */}
-            <div className="h-8 mb-6 flex items-center justify-center font-mono text-base sm:text-lg text-zinc-300 overflow-hidden relative w-full">
-              <AnimatePresence mode="popLayout">
-                <motion.span
-                  key={titleIndex}
-                  initial={{ y: 30, opacity: 0, filter: 'blur(4px)' }}
-                  animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
-                  exit={{ y: -30, opacity: 0, filter: 'blur(4px)' }}
-                  transition={{ 
-                    duration: 0.5, 
-                    type: 'spring', 
-                    stiffness: 250, 
-                    damping: 25 
-                  }}
-                  className="font-semibold absolute text-center w-full"
-                >
-                  {TYPING_TITLES[titleIndex]}
-                </motion.span>
-              </AnimatePresence>
-            </div>
-
-            <div className="flex flex-wrap gap-4 items-center justify-start mt-2">
-              <a href="#projects"
-                className="px-7 py-3.5 bg-zinc-100 text-zinc-950 font-bold font-mono text-xs uppercase tracking-wider hover:bg-indigo-500 hover:text-white transition-colors flex items-center gap-2 rounded-sm shadow-md group"
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <a
+                href="#projects"
+                onClick={(e) => {
+                  e.preventDefault()
+                  scrollToId('projects')
+                }}
+                className="inline-flex items-center gap-2 rounded-full bg-white text-black px-5 py-2.5 text-xs font-semibold tracking-tight transition-all hover:bg-[#f5f5f7] hover:scale-105 active:scale-95 cursor-pointer shadow-lg"
               >
-                <FaRocket className="text-xs" />
-                <span>View Projects</span>
-                <span className="group-hover:translate-x-1 transition-transform">-&gt;</span>
+                <span>Selected Works</span>
+                <FaArrowRight className="text-[10px]" />
               </a>
 
-              <a href="#contributions"
-                className="px-7 py-3.5 bg-[#121215] border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-mono text-xs uppercase tracking-wider transition-colors flex items-center gap-2 rounded-sm"
+              <a
+                href="#contributions"
+                onClick={(e) => {
+                  e.preventDefault()
+                  scrollToId('contributions')
+                }}
+                className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-4 py-2.5 text-xs font-mono text-[#86868b] transition-all hover:border-white/[0.25] hover:text-white cursor-pointer"
               >
-                <FaGithub className="text-indigo-400 text-sm" />
-                <span>Contributions</span>
-              </a>
-
-              <a href="#contact"
-                className="px-6 py-3.5 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-zinc-200 font-mono text-xs uppercase tracking-wider transition-colors flex items-center gap-2 rounded-sm"
-              >
-                <FaEnvelope className="text-xs" />
-                <span>Contact</span>
+                <FaCodeCommit className="text-[10px] text-[#2997ff]" />
+                <span>2,337 Commits</span>
               </a>
             </div>
-
           </motion.div>
+        </div>
+
+        {/* Visual Architectural Installation Spread */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
+        >
+          {/* Main Stage Presentation Photo (Large Weight) */}
+          <div
+            className={`relative lg:col-span-8 rounded-3xl overflow-hidden border border-white/[0.1] bg-[#0c0c0e] group transition-all duration-500 min-h-[300px] sm:min-h-[400px] cursor-pointer ${
+              photoFocus === 'stage' ? 'ring-1 ring-[#2997ff]/40 shadow-2xl' : 'opacity-85'
+            }`}
+            onClick={() => setPhotoFocus('stage')}
+          >
+            <img
+              src="/photos/front.png"
+              alt="Anmol Srivastava Keynote Speaker on Stage"
+              className="h-full w-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-700 filter brightness-[0.92] contrast-[1.05]"
+            />
+            {/* Editorial overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent p-6 sm:p-8 flex flex-col justify-between">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.15] bg-black/60 backdrop-blur-md px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-[#2997ff]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#2997ff] animate-pulse" />
+                  Keynote Stage · Tech Presentation
+                </span>
+                <span className="font-mono text-[10px] text-white/60 tracking-widest hidden sm:inline">
+                  FIG 01.1
+                </span>
+              </div>
+
+              <div>
+                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                  Addressing Technical Audiences
+                </h3>
+                <p className="mt-1 font-mono text-xs text-[#86868b]">
+                  Presenting architecture and engineering patterns to developers and students.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Secondary Studio Portrait & Technical Specs Column (Asymmetric Counterweight) */}
+          <div className="lg:col-span-4 flex flex-col justify-between gap-6">
+            {/* Studio Portrait Card */}
+            <div
+              className={`relative rounded-3xl overflow-hidden border border-white/[0.1] bg-[#0c0c0e] group transition-all duration-500 h-[220px] sm:h-[240px] cursor-pointer ${
+                photoFocus === 'portrait' ? 'ring-1 ring-[#2997ff]/40 shadow-2xl' : 'opacity-85'
+              }`}
+              onClick={() => setPhotoFocus('portrait')}
+            >
+              <img
+                src="/photos/anmol.jpeg"
+                alt="Anmol Srivastava Studio Portrait"
+                className="h-full w-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent p-5 flex flex-col justify-end">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#2997ff]">
+                  FIG 01.2 · Profile
+                </div>
+                <div className="text-sm font-semibold text-white">Anmol Srivastava</div>
+                <div className="text-[11px] font-mono text-[#86868b]">Engineering &amp; Systems</div>
+              </div>
+            </div>
+
+            {/* Structured Telemetry Factsheet */}
+            <div className="rounded-3xl border border-white/[0.08] bg-[#0c0c0e]/80 p-5 backdrop-blur-xl flex flex-col justify-between flex-1">
+              <div className="font-mono text-[10px] uppercase tracking-widest text-[#86868b] border-b border-white/[0.08] pb-2.5">
+                Quick Telemetry Spec
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 py-3">
+                <div>
+                  <div className="text-2xl font-bold font-mono tracking-tight text-white">
+                    2,337<span className="text-[#2997ff] text-base">+</span>
+                  </div>
+                  <div className="text-[11px] font-mono text-[#86868b]">GitHub Commits</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold font-mono tracking-tight text-white">
+                    04<span className="text-[#2997ff] text-base"> platforms</span>
+                  </div>
+                  <div className="text-[11px] font-mono text-[#86868b]">Shipped to Web</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold font-mono tracking-tight text-white">
+                    09<span className="text-[#2997ff] text-base"> verified</span>
+                  </div>
+                  <div className="text-[11px] font-mono text-[#86868b]">Certifications</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold font-mono tracking-tight text-white">
+                    2029<span className="text-[#2997ff] text-base"> class</span>
+                  </div>
+                  <div className="text-[11px] font-mono text-[#86868b]">B.Tech CSE @ MUJ</div>
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-white/[0.08] flex items-center justify-between text-xs">
+                <span className="font-mono text-[10px] text-[#86868b]">Stack Core</span>
+                <span className="font-mono text-[10px] text-white">Java · React · Spring Boot</span>
+              </div>
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>
   )
 }
-
-export default Hero
