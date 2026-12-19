@@ -14,6 +14,7 @@ const RESUME = { img: '/photos/anmolfinalres.png', title: 'Curriculum Vitae — 
 
 const certDetails = [
 <<<<<<< Updated upstream
+  { img: '/photos/ibmjava.png', title: 'IBM Java Developer Professional Certification', issuer: 'IBM' },
   { img: '/photos/googleaicert.png', title: 'Google AI Professional Certification', issuer: 'Google' },
   { img: '/photos/npteljava.png', title: 'Programming in Java', issuer: 'NPTEL' },
   { img: '/photos/npteldsa.png', title: 'Data Structures Algorithms using Java', issuer: 'NPTEL' },
@@ -25,15 +26,16 @@ const certDetails = [
   { img: '/photos/jvcert.png', title: 'Java Development', issuer: 'Heriot Watt University' },
   { img: '/photos/jvoops.png', title: 'Object-Oriented Programming in Java', issuer: 'Codio' },
 =======
-  { num: '01', img: '/photos/googleaicert.png', title: 'Google AI Professional Certification', issuer: 'Google', domain: 'Artificial Intelligence' },
-  { num: '02', img: '/photos/npteldsa.png', title: 'Data Structures & Algorithms using Java', issuer: 'NPTEL', domain: 'Algorithms & Core Java' },
-  { num: '03', img: '/photos/jscert.png', title: 'JavaScript Basics Certification', issuer: 'HackerRank', domain: 'Web Engineering' },
-  { num: '04', img: '/photos/genai.png', title: 'Generative AI & Large Language Models', issuer: 'Coursera', domain: 'AI Architecture' },
-  { num: '05', img: '/photos/sqlcert.png', title: 'SQL & Relational Databases', issuer: 'HackerRank', domain: 'Database Systems' },
-  { num: '06', img: '/photos/pythoncert.png', title: 'Python Programming', issuer: 'HackerRank', domain: 'Scripting & Pipelines' },
-  { num: '07', img: '/photos/javacert.png', title: 'Core Java Programming', issuer: 'HackerRank', domain: 'Enterprise Java' },
-  { num: '08', img: '/photos/jvcert.png', title: 'Java Development', issuer: 'Heriot Watt University', domain: 'Software Architecture' },
-  { num: '09', img: '/photos/jvoops.png', title: 'Object-Oriented Programming in Java', issuer: 'Codio', domain: 'Software Paradigms' },
+  { num: '01', img: '/photos/ibmjava.png', title: 'IBM Java Developer Professional Certification', issuer: 'IBM', domain: 'Java Development' },
+  { num: '02', img: '/photos/googleaicert.png', title: 'Google AI Professional Certification', issuer: 'Google', domain: 'Artificial Intelligence' },
+  { num: '03', img: '/photos/npteldsa.png', title: 'Data Structures & Algorithms using Java', issuer: 'NPTEL', domain: 'Algorithms & Core Java' },
+  { num: '04', img: '/photos/jscert.png', title: 'JavaScript Basics Certification', issuer: 'HackerRank', domain: 'Web Engineering' },
+  { num: '05', img: '/photos/genai.png', title: 'Generative AI & Large Language Models', issuer: 'Coursera', domain: 'AI Architecture' },
+  { num: '06', img: '/photos/sqlcert.png', title: 'SQL & Relational Databases', issuer: 'HackerRank', domain: 'Database Systems' },
+  { num: '07', img: '/photos/pythoncert.png', title: 'Python Programming', issuer: 'HackerRank', domain: 'Scripting & Pipelines' },
+  { num: '08', img: '/photos/javacert.png', title: 'Core Java Programming', issuer: 'HackerRank', domain: 'Enterprise Java' },
+  { num: '09', img: '/photos/jvcert.png', title: 'Java Development', issuer: 'Heriot Watt University', domain: 'Software Architecture' },
+  { num: '10', img: '/photos/jvoops.png', title: 'Object-Oriented Programming in Java', issuer: 'Codio', domain: 'Software Paradigms' },
 >>>>>>> Stashed changes
 ]
 
