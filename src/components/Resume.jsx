@@ -3,14 +3,14 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { FaDownload, FaEye, FaAward, FaXmark } from 'react-icons/fa6'
 
 const certDetails = [
-  { img: '/photos/ibmjava.png', title: 'IBM Java Developer Professional Certification', issuer: 'IBM' },
-  { img: '/photos/googleaicert.png', title: 'Google AI Professional Certification', issuer: 'Google' },
-  { img: '/photos/npteljava.png', title: 'Programming in Java', issuer: 'NPTEL' },
   { img: '/photos/npteldsa.png', title: 'Data Structures Algorithms using Java', issuer: 'NPTEL' },
   { img: '/photos/jscert.png', title: 'JavaScript Basics', issuer: 'HackerRank' },
   { img: '/photos/genai.png', title: 'Generative AI & LLMs', issuer: 'Coursera' },
+  { img: '/photos/ibmjava.png', title: 'IBM Java Developer Professional Certification', issuer: 'IBM' },
   { img: '/photos/sqlcert.png', title: 'SQL & Relational Databases', issuer: 'HackerRank' },
+  { img: '/photos/googleaicert.png', title: 'Google AI Professional Certification', issuer: 'Google' },
   { img: '/photos/pythoncert.png', title: 'Python Programming', issuer: 'HackerRank' },
+  { img: '/photos/npteljava.png', title: 'Programming in Java', issuer: 'NPTEL' },
   { img: '/photos/javacert.png', title: 'Core Java Programming', issuer: 'HackerRank' },
   { img: '/photos/jvcert.png', title: 'Java Development', issuer: 'Heriot Watt University' },
   { img: '/photos/jvoops.png', title: 'Object-Oriented Programming in Java', issuer: 'Codio' },
