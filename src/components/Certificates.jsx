@@ -5,7 +5,6 @@ function Certificates() {
   const [showAll, setShowAll] = useState(false)
 
   const certs = [
-    'photos/ibmjava.png',
     '/photos/googleaicert.png',
     '/photos/npteljava.png',
     '/photos/npteldsa.png',

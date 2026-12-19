@@ -1,358 +1,156 @@
-import { motion } from 'framer-motion'
-import {
-  FaArrowUpRightFromSquare,
-  FaGithub,
-  FaArrowRight,
-  FaCheck,
-  FaRocket,
-} from 'react-icons/fa6'
+import { useRef } from 'react'
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
+import { FaArrowUpRightFromSquare, FaGithub } from 'react-icons/fa6'
 import { projects } from '../data/portfolioData'
-import { ScrollReveal } from '../utils/animations.jsx'
+import { Magnetic, customEase } from '../utils/animations'
 
-export default function Projects() {
-  const flagship = projects[0] // Jan-Adhikar
-  const uninav = projects[1]   // Manipal UniNav
-  const veritas = projects[2]  // Veritas
-  const verdian = projects[3]  // Verdian
+const contentVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.15, delayChildren: 0.2 }
+  }
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: customEase } }
+}
+
+function ProjectRow({ project, index }) {
+  const rowRef = useRef(null)
+  
+  const { scrollYProgress } = useScroll({ 
+    target: rowRef, 
+    offset: ['start 90%', 'end 10%'] 
+  })
+
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 70, damping: 20, restDelta: 0.001 })
+
+  // Reduced parallax distance so the contained image doesn't slide too far
+  const yImage = useTransform(smoothProgress, [0, 1], ["-4%", "4%"])
+  const yText = useTransform(smoothProgress, [0, 1], ["12%", "-12%"])
+
+  const isEven = index % 2 === 0
 
   return (
-    <section id="projects" className="relative w-full py-28 sm:py-36 px-6 sm:px-10 lg:px-16 border-b border-white/[0.08]">
-      <div className="max-w-7xl mx-auto">
-        <ScrollReveal>
-          {/* Section Supertitle */}
-          <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 mb-12 sm:mb-16">
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#2997ff]">
-              05 / Selected Works &amp; Architecture
-            </span>
-            <span className="font-mono text-xs text-[#86868b]">
-              4 Production Platforms Shipped
-            </span>
-          </div>
+    <motion.div 
+      ref={rowRef}
+      className={`group relative py-16 md:py-24 flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-8 md:gap-0`}
+    >
+      {/* 1. Image Container (Updated to fit image perfectly) */}
+      <motion.div
+        initial={{ clipPath: 'inset(10% 10% 10% 10% round 24px)', filter: 'blur(10px)', opacity: 0, scale: 0.95 }}
+        whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 16px)', filter: 'blur(0px)', opacity: 1, scale: 1 }}
+        viewport={{ once: true, margin: "-10%" }}
+        transition={{ duration: 1.4, ease: customEase }}
+        className="w-full md:w-[55%] relative aspect-[4/3] overflow-hidden bg-[#0d0d10] border border-white/5 shadow-2xl z-10 flex items-center justify-center"
+      >
+        <motion.img
+          style={{ y: yImage, scale: 1.02 }}
+          src={project.image}
+          alt={project.title}
+          className="w-full h-full object-contain p-6 md:p-10 will-change-transform group-hover:scale-110 transition-transform duration-1000 ease-[0.16,1,0.3,1]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050507]/40 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity duration-700 pointer-events-none" />
+        <div className="absolute inset-0 bg-indigo-500/10 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+      </motion.div>
 
-          <div className="max-w-3xl mb-16 sm:mb-20">
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
-              Production web applications, civic software tools, and full-stack platforms.
+      {/* 2. Overlapping Text Container */}
+      <motion.div
+        style={{ y: yText }}
+        className={`w-full md:w-[55%] flex flex-col justify-center relative z-20 ${isEven ? 'md:-ml-12 md:pl-0' : 'md:-mr-12 md:pr-0'}`}
+      >
+        <motion.div 
+          variants={contentVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-10%" }}
+          className="p-8 md:p-10 rounded-2xl bg-[#0d0d10]/95 backdrop-blur-2xl border border-white/5 shadow-2xl group-hover:border-indigo-500/30 transition-colors duration-700"
+        >
+          
+          <motion.div variants={itemVariants} className="flex gap-2 flex-wrap mb-5">
+            {project.stack?.map((tech, i) => (
+              <span 
+                key={i}
+                className="text-[10px] uppercase font-mono tracking-widest text-zinc-300 bg-white/5 px-3 py-1.5 rounded-full border border-white/10 group-hover:border-indigo-500/30 group-hover:text-indigo-300 transition-colors duration-500"
+              >
+                {tech}
+              </span>
+            ))}
+          </motion.div>
+          
+          <motion.h3 variants={itemVariants} className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter text-zinc-100 mb-5 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-zinc-500 transition-all duration-500">
+            {project.title}
+          </motion.h3>
+          
+          <motion.div variants={itemVariants} className="relative mb-8">
+            <div className="absolute left-0 top-1 bottom-1 w-[2px] bg-gradient-to-b from-indigo-500 to-transparent scale-y-75 group-hover:scale-y-100 transition-transform duration-700 origin-top" />
+            <p className="text-zinc-400 text-sm leading-relaxed pl-5 group-hover:text-zinc-300 transition-colors duration-500">
+              {project.desc}
+            </p>
+          </motion.div>
+
+          <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-4">
+            <Magnetic intensity={0.15}>
+              <a 
+                href={project.link} 
+                target="_blank" 
+                rel="noreferrer"
+                className="flex items-center gap-3 text-xs font-bold text-black uppercase tracking-widest group/btn relative overflow-hidden px-6 py-3.5 bg-zinc-100 hover:bg-indigo-500 hover:text-white rounded-full transition-colors duration-500 shadow-[0_0_20px_rgba(255,255,255,0.05)]"
+              >
+                <span className="relative z-10">Live Site</span>
+                <FaArrowUpRightFromSquare className="relative z-10 text-[10px] group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform duration-500"/>
+              </a>
+            </Magnetic>
+
+            <Magnetic intensity={0.15}>
+              <a 
+                href={project.github} 
+                target="_blank" 
+                rel="noreferrer"
+                className="flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-500 px-5 py-3.5 rounded-full border border-transparent hover:border-white/10 hover:bg-white/5"
+              >
+                <FaGithub className="text-lg"/>
+                <span className="text-xs uppercase tracking-widest font-mono">Source</span>
+              </a>
+            </Magnetic>
+          </motion.div>
+
+        </motion.div>
+      </motion.div>
+
+    </motion.div>
+  )
+}
+
+function Projects() {
+  return (
+    <section id="projects" className="py-32 px-6 border-t border-zinc-800 bg-[#050507] overflow-hidden">
+      <div className="max-w-5xl mx-auto">
+        
+        <div className="mb-24 md:flex items-end justify-between pb-8 relative">
+          <div className="relative z-10">
+            <h2 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter text-zinc-100">
+              Selected Works<span className="text-indigo-500">.</span>
             </h2>
           </div>
+          <p className="text-zinc-500 font-mono text-sm max-w-xs mt-6 md:mt-0 text-left md:text-right relative z-10">
+            A few things I’ve designed and engineered from the ground up.
+          </p>
+          
+          <div className="absolute top-1/2 left-0 -translate-y-1/2 w-48 h-48 bg-indigo-500/10 blur-[100px] rounded-full pointer-events-none" />
+        </div>
 
-          {/* ASYMMETRIC PROJECT COMPOSITION */}
-          <div className="space-y-16 sm:space-y-24">
-            {/* ============================================================== */}
-            {/* FLAGSHIP PROJECT 01: JAN-ADHIKAR (HEAVYWEIGHT CENTERPIECE)   */}
-            {/* ============================================================== */}
-            <div className="group rounded-3xl border border-white/[0.12] bg-[#0c0c0e] p-6 sm:p-10 lg:p-12 transition-all duration-500 hover:border-white/[0.25] shadow-2xl">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                {/* Left: Narrative & Metadata */}
-                <div className="lg:col-span-5 space-y-6">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.15] bg-[#2997ff]/[0.08] px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-[#2997ff]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#2997ff] animate-pulse" />
-                      Flagship Platform · 01
-                    </span>
-                    <span className="font-mono text-xs text-[#86868b]">Civic Tech &amp; Legal</span>
-                  </div>
+        <div className="flex flex-col">
+          {projects.map((project, index) => (
+            <ProjectRow index={index} key={project.title} project={project}/>
+          ))}
+        </div>
 
-                  <div>
-                    <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white group-hover:text-[#2997ff] transition-colors">
-                      {flagship.title}
-                    </h3>
-                    <p className="mt-4 text-base sm:text-lg text-[#a1a1a6] leading-relaxed">
-                      {flagship.desc}
-                    </p>
-                  </div>
-
-                  {/* Deep Technical Pillars */}
-                  <div className="space-y-2.5 pt-2 border-t border-white/[0.08]">
-                    <div className="flex items-start gap-2.5 text-xs text-[#86868b]">
-                      <FaCheck className="text-[#2997ff] text-[10px] mt-0.5 shrink-0" />
-                      <span>Autonomous statutory grievance assistance and RTI filing for Indian citizens.</span>
-                    </div>
-                    <div className="flex items-start gap-2.5 text-xs text-[#86868b]">
-                      <FaCheck className="text-[#2997ff] text-[10px] mt-0.5 shrink-0" />
-                      <span>Built with high-efficiency Python backend pipelines and responsive React client.</span>
-                    </div>
-                    <div className="flex items-start gap-2.5 text-xs text-[#86868b]">
-                      <FaCheck className="text-[#2997ff] text-[10px] mt-0.5 shrink-0" />
-                      <span>Interactive legal terminology explanation and verified drafting templates.</span>
-                    </div>
-                  </div>
-
-                  {/* Stack Tags */}
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {flagship.stack.map((s) => (
-                      <span
-                        key={s}
-                        className="font-mono text-xs text-[#d1d1d6] border border-white/[0.1] bg-white/[0.04] px-3 py-1 rounded-full"
-                      >
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Direct Action Hub */}
-                  <div className="pt-4 flex flex-wrap items-center gap-3">
-                    <a
-                      href={flagship.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-white text-black px-5 py-2.5 text-xs font-semibold tracking-tight transition-all hover:bg-[#f5f5f7] hover:scale-105 active:scale-95 cursor-pointer shadow-lg"
-                    >
-                      <span>Open Live Production</span>
-                      <FaArrowUpRightFromSquare className="text-[10px]" />
-                    </a>
-
-                    <a
-                      href={flagship.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-4 py-2.5 text-xs font-mono text-[#86868b] transition-all hover:border-white/[0.25] hover:text-white cursor-pointer"
-                    >
-                      <FaGithub className="text-xs" />
-                      <span>Source Repository</span>
-                    </a>
-                  </div>
-                </div>
-
-                {/* Right: Immersive Full-Bleed Preview */}
-                <div className="lg:col-span-7">
-                  <a
-                    href={flagship.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="block relative overflow-hidden rounded-2xl border border-white/[0.1] bg-black group-hover:border-[#2997ff]/40 transition-colors cursor-pointer"
-                  >
-                    <img
-                      src={flagship.image}
-                      alt={flagship.title}
-                      className="w-full h-auto object-cover object-top group-hover:scale-[1.02] transition-transform duration-700 filter brightness-[0.95] contrast-[1.05]"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                      <span className="font-mono text-xs text-white flex items-center gap-2">
-                        <span>jan-adhikar.vercel.app</span>
-                        <FaArrowUpRightFromSquare className="text-[10px] text-[#2997ff]" />
-                      </span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* ============================================================== */}
-            {/* ASYMMETRIC PAIR: PROJECT 02 & PROJECT 03                       */}
-            {/* ============================================================== */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-              {/* PROJECT 02: MANIPAL UNINAV (lg:col-span-7) */}
-              <div className="lg:col-span-7 rounded-3xl border border-white/[0.1] bg-[#0c0c0e] p-6 sm:p-8 flex flex-col justify-between group hover:border-white/[0.2] transition-colors">
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <span className="font-mono text-xs text-[#2997ff] font-semibold">
-                      02 / CAMPUS NAVIGATION
-                    </span>
-                    <span className="font-mono text-[11px] text-[#86868b]">Manipal University Jaipur</span>
-                  </div>
-
-                  <h3 className="text-2xl sm:text-3xl font-bold text-white group-hover:text-[#2997ff] transition-colors">
-                    {uninav.title}
-                  </h3>
-
-                  <p className="mt-2 text-sm text-[#a1a1a6] leading-relaxed">
-                    {uninav.desc}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 my-4">
-                    {uninav.stack.map((s) => (
-                      <span
-                        key={s}
-                        className="font-mono text-[11px] text-[#d1d1d6] border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 rounded-full"
-                      >
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-4">
-                  <a
-                    href={uninav.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="block relative overflow-hidden rounded-xl border border-white/[0.08] bg-black mb-4 cursor-pointer"
-                  >
-                    <img
-                      src={uninav.image}
-                      alt={uninav.title}
-                      className="w-full h-56 sm:h-72 object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
-                      loading="lazy"
-                    />
-                  </a>
-
-                  <div className="flex items-center gap-3">
-                    <a
-                      href={uninav.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-white text-black px-4 py-2 text-xs font-semibold tracking-tight hover:bg-[#f5f5f7] transition-all"
-                    >
-                      <span>Explore UniNav</span>
-                      <FaArrowUpRightFromSquare className="text-[10px]" />
-                    </a>
-                    <a
-                      href={uninav.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.04] px-3.5 py-2 text-xs font-mono text-[#86868b] hover:text-white transition-all"
-                    >
-                      <FaGithub className="text-xs" />
-                      <span>Code</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* PROJECT 03: VERITAS (lg:col-span-5) */}
-              <div className="lg:col-span-5 rounded-3xl border border-white/[0.1] bg-[#0c0c0e] p-6 sm:p-8 flex flex-col justify-between group hover:border-white/[0.2] transition-colors">
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <span className="font-mono text-xs text-[#2997ff] font-semibold">
-                      03 / CLINICAL AI TRIAGE
-                    </span>
-                    <span className="font-mono text-[11px] text-[#86868b]">Healthcare</span>
-                  </div>
-
-                  <h3 className="text-2xl sm:text-3xl font-bold text-white group-hover:text-[#2997ff] transition-colors">
-                    {veritas.title}
-                  </h3>
-
-                  <p className="mt-2 text-sm text-[#a1a1a6] leading-relaxed">
-                    {veritas.desc}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 my-4">
-                    {veritas.stack.map((s) => (
-                      <span
-                        key={s}
-                        className="font-mono text-[11px] text-[#d1d1d6] border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 rounded-full"
-                      >
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-4">
-                  <a
-                    href={veritas.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="block relative overflow-hidden rounded-xl border border-white/[0.08] bg-black mb-4 cursor-pointer"
-                  >
-                    <img
-                      src={veritas.image}
-                      alt={veritas.title}
-                      className="w-full h-56 sm:h-72 object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
-                      loading="lazy"
-                    />
-                  </a>
-
-                  <div className="flex items-center gap-3">
-                    <a
-                      href={veritas.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-white text-black px-4 py-2 text-xs font-semibold tracking-tight hover:bg-[#f5f5f7] transition-all"
-                    >
-                      <span>Launch Veritas</span>
-                      <FaArrowUpRightFromSquare className="text-[10px]" />
-                    </a>
-                    <a
-                      href={veritas.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.04] px-3.5 py-2 text-xs font-mono text-[#86868b] hover:text-white transition-all"
-                    >
-                      <FaGithub className="text-xs" />
-                      <span>Code</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* ============================================================== */}
-            {/* PROJECT 04: VERDIAN (EDITORIAL HORIZONTAL BAND)               */}
-            {/* ============================================================== */}
-            <div className="rounded-3xl border border-white/[0.1] bg-[#0c0c0e] p-6 sm:p-8 lg:p-10 group hover:border-white/[0.2] transition-colors">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-7">
-                  <a
-                    href={verdian.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="block relative overflow-hidden rounded-2xl border border-white/[0.08] bg-black cursor-pointer"
-                  >
-                    <img
-                      src={verdian.image}
-                      alt={verdian.title}
-                      className="w-full h-64 sm:h-80 object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
-                      loading="lazy"
-                    />
-                  </a>
-                </div>
-
-                <div className="lg:col-span-5 space-y-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-xs text-[#2997ff] font-semibold">
-                      04 / SUSTAINABILITY &amp; RESOURCE MONITORING
-                    </span>
-                    <span className="font-mono text-[11px] text-[#86868b]">Dashboard</span>
-                  </div>
-
-                  <h3 className="text-2xl sm:text-3xl font-bold text-white group-hover:text-[#2997ff] transition-colors">
-                    {verdian.title}
-                  </h3>
-
-                  <p className="text-sm text-[#a1a1a6] leading-relaxed">
-                    {verdian.desc}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {verdian.stack.map((s) => (
-                      <span
-                        key={s}
-                        className="font-mono text-xs text-[#d1d1d6] border border-white/[0.08] bg-white/[0.03] px-3 py-1 rounded-full"
-                      >
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="pt-4 flex items-center gap-3">
-                    <a
-                      href={verdian.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-white text-black px-4 py-2 text-xs font-semibold tracking-tight hover:bg-[#f5f5f7] transition-all"
-                    >
-                      <span>Open Verdian</span>
-                      <FaArrowUpRightFromSquare className="text-[10px]" />
-                    </a>
-                    <a
-                      href={verdian.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-4 py-2 text-xs font-mono text-[#86868b] hover:text-white transition-all"
-                    >
-                      <FaGithub className="text-xs" />
-                      <span>Source</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </ScrollReveal>
       </div>
     </section>
   )
 }
+
+export default Projects

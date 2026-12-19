@@ -23,59 +23,31 @@ export const education = [
     location: 'Jaipur, Rajasthan',
     desc: 'Bachelor of Technology in Computer Science Engineering (2025 - 2029)',
     image: '/photos/manipallogo.png',
+    banner: '/photos/mujback.jpeg',
   },
   {
     title: 'Maharshi Patanjali Vidya Mandir',
     location: 'Prayagraj, Uttar Pradesh',
     desc: 'Intermediate Education (2018 - 2025)',
     image: '/photos/mpvmlogo.png',
+    banner: '/photos/mpvm.jpeg',
   },
 ]
 
 export const experience = [
   {
-    title: 'Google Developers Group - Manipal University Jaipur',
-    role: 'Core Team Member',
-    desc: 'Oct 2026 - Present',
-    image: '/photos/gdgmuj.png',
-    roles: [
-      {
-        role: 'Core Team Member',
-        desc: 'Oct 2026 - Present',
-        active: true,
-      },
-    ],
-  },
-  {
-    title: 'AWS Student Builder Group MUJ',
-    role: 'Senior Tech Working Team',
-    desc: 'Feb 2026 - Present',
-    image: '/photos/awstech.png',
-    roles: [
-      {
-        role: 'Senior Tech Working Team',
-        desc: 'July 2026 - Present',
-        active: true,
-      },
-      {
-        role: 'Junior Tech Working Team',
-        desc: 'Feb 2026 - July 2026',
-        active: false,
-      },
-    ],
-  },
-  {
     title: 'GirlScript Summer of Code 2026',
     role: 'Open Source Contributor',
     desc: 'May 2026 - July 2026',
     image: '/photos/gssoc.png',
-    roles: [
-      {
-        role: 'Open Source Contributor',
-        desc: 'May 2026 - July 2026',
-        active: true,
-      },
-    ],
+    banner: '/photos/gssocback.png',
+  },
+  {
+    title: 'AWS Student Builder Group MUJ',
+    role: 'Senior Technical Team Member',
+    desc: 'Feb 2026 - Present',
+    image: '/photos/awstech.png',
+    banner: '/photos/awsback.jpeg',
   },
 ]
 
@@ -86,7 +58,7 @@ export const projects = [
     link: 'https://jan-adhikar.vercel.app',
     github: 'https://github.com/anmolsrivastava073/jan-adhikar',
     desc: 'Autonomous legal drafting platform for Indian citizens with smart RTI filing and statutory grievance assistance.',
-    stack: ['Python', 'React', 'TypeScript', 'JavaScript'],
+    stack: ['Python','React', 'TypeScript', 'JavaScript'],
   },
   {
     title: 'Manipal UniNav',

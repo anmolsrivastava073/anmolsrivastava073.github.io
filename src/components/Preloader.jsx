@@ -1,104 +1,146 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useState, useEffect, useRef } from 'react'
+import { motion } from 'framer-motion'
 
-export default function Preloader({ onComplete }) {
-  const [progress, setProgress] = useState(0)
-  const [isExiting, setIsExiting] = useState(false)
+const FIRST_WORD = 'Hello'
+const LAST_WORD = 'Namaste'
 
+const OTHER_GREETINGS = [
+  'Hola',
+  'Bonjour',
+  'こんにちは',
+  'Ciao',
+  'Hallo',
+  '안녕하세요',
+  'Olá',
+  'مرحبا',
+  'Привет',
+  '你好',
+  'Merhaba',
+  'Γειά σου',
+  'Sawubona',
+  'வணக்கம்',
+  'Shalom',
+  'Hej',
+  'Jambo',
+  'नमस्ते',
+  'Salaam',
+  'Ahoj',
+  'Szia',
+  'Witaj',
+  'Selamat',
+  'Xin chào',
+  'สวัสดี',
+  'Kamusta',
+  'Hei',
+  'Dia duit',
+  'Bula',
+  'Aloha',
+  'Kia ora',
+  'Salut',
+  'Zdravo',
+  'Sveiki',
+  'Tere',
+  'Labas',
+  'Habari',
+  'Sannu',
+  'ਸਤ ਸ੍ਰੀ ਅਕਾਲ',
+  'নমস্কার',
+  'నమస్కారం',
+  'ನಮಸ್ಕಾರ',
+  'നമസ്കാരം',
+  'હેલો',
+  'မင်္ဂလာပါ',
+  'Håfa Adai',
+  'Mbote',
+  'Ola',
+]
+
+const SHUFFLE_COUNT = 24 // how many random languages flash between the first and last word
+const FIRST_HOLD = 500 // ms "Hello" stays on screen before the shuffle starts
+const WORD_INTERVAL = 100 // ms per shuffled word (lower = faster)
+const LAST_HOLD = 600 // ms the final word stays before the site is revealed
+// Total time = 500 + 24 * 100 + 600 = about 3.5s
+
+const BLUR_AMOUNT = '10px' // lower = site more visible behind
+const OVERLAY_COLOR = 'rgba(5, 5, 7, 0.4)' // lower = site more visible behind
+
+function buildSequence() {
+  const pool = [...OTHER_GREETINGS]
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[pool[i], pool[j]] = [pool[j], pool[i]]
+  }
+  return [FIRST_WORD, ...pool.slice(0, SHUFFLE_COUNT), LAST_WORD]
+}
+
+function Preloader({ onDone }) {
+  const [sequence] = useState(buildSequence)
+  const [index, setIndex] = useState(0)
+
+  // Keep the latest onDone without restarting the timers when App re-renders
+  const onDoneRef = useRef(onDone)
   useEffect(() => {
-    // Check if already loaded in this session to respect repeat visits
-    if (typeof window !== 'undefined' && sessionStorage.getItem('anmol_portfolio_loaded')) {
-      onComplete?.()
-      return
-    }
+    onDoneRef.current = onDone
+  }, [onDone])
 
-    const startTime = performance.now()
-    const duration = 900 // 900ms crisp, non-annoying reveal
-
-    let animId
-    const step = (now) => {
-      const elapsed = now - startTime
-      const p = Math.min(100, Math.round((elapsed / duration) * 100))
-      setProgress(p)
-
-      if (p < 100) {
-        animId = requestAnimationFrame(step)
-      } else {
-        setTimeout(() => {
-          setIsExiting(true)
-          try {
-            sessionStorage.setItem('anmol_portfolio_loaded', 'true')
-          } catch {
-            // ignore
-          }
-          setTimeout(() => {
-            onComplete?.()
-          }, 280)
-        }, 100)
-      }
-    }
-
-    animId = requestAnimationFrame(step)
-
-    const onKey = (e) => {
-      if (e.key === 'Escape') onComplete?.()
-    }
-    window.addEventListener('keydown', onKey)
-
+  // Lock scrolling while the preloader is visible
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     return () => {
-      cancelAnimationFrame(animId)
-      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prev
     }
-  }, [onComplete])
+  }, [])
+
+  // Hello (hold) -> quick shuffle -> Namaste (hold) -> reveal
+  useEffect(() => {
+    let i = 0
+    let timer
+
+    const step = () => {
+      if (i >= sequence.length - 1) {
+        timer = setTimeout(() => onDoneRef.current(), LAST_HOLD)
+        return
+      }
+      const wait = i === 0 ? FIRST_HOLD : WORD_INTERVAL
+      timer = setTimeout(() => {
+        i += 1
+        setIndex(i)
+        step()
+      }, wait)
+    }
+
+    step()
+    return () => clearTimeout(timer)
+  }, [sequence])
 
   return (
-    <AnimatePresence>
-      {!isExiting && (
-        <motion.div
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] } }}
-          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#060608] p-8 sm:p-12 lg:p-16 text-[#f5f5f7] select-none"
+    <motion.div
+      initial={{ opacity: 1, backdropFilter: `blur(${BLUR_AMOUNT})` }}
+      animate={{ opacity: 1, backdropFilter: `blur(${BLUR_AMOUNT})` }}
+      exit={{ opacity: 0, backdropFilter: 'blur(0px)' }}
+      transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+      style={{
+        background: OVERLAY_COLOR,
+        WebkitBackdropFilter: `blur(${BLUR_AMOUNT})`,
+      }}
+      className="fixed inset-0 z-[100] flex items-center justify-center px-4"
+    >
+      <motion.div
+        exit={{ scale: 1.05, opacity: 0 }}
+        transition={{ duration: 0.5 }}
+        className="w-full flex items-center justify-center"
+        style={{ height: '1.5em', fontSize: 'clamp(2.5rem, 11vw, 7.5rem)' }}
+      >
+        <span
+          className="font-black tracking-tighter text-zinc-100/60 text-center select-none whitespace-nowrap"
+          style={{ lineHeight: 1 }}
         >
-          {/* Top metadata */}
-          <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-[#86868b]">
-            <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              <span>Anmol Srivastava</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => onComplete?.()}
-              className="hover:text-white transition-colors cursor-pointer"
-            >
-              Skip [ESC]
-            </button>
-          </div>
-
-          {/* Center editorial mark */}
-          <div className="max-w-3xl">
-            <div className="font-mono text-xs uppercase tracking-widest text-[#2997ff] mb-4">
-              Portfolio &amp; Selected Works
-            </div>
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tighter text-white leading-none">
-              Systems, Web &amp; Architecture<span className="text-[#2997ff]">.</span>
-            </h1>
-          </div>
-
-          {/* Bottom hairline progress & telemetry */}
-          <div className="w-full">
-            <div className="flex items-center justify-between font-mono text-xs text-[#86868b] mb-3">
-              <span>Jaipur, India · 2026</span>
-              <span className="text-[#f5f5f7] font-semibold">{progress}%</span>
-            </div>
-            <div className="relative h-[2px] w-full overflow-hidden bg-white/[0.08]">
-              <div
-                className="h-full bg-gradient-to-r from-[#2997ff] via-white to-[#2997ff] transition-all duration-75"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          {sequence[index]}
+        </span>
+      </motion.div>
+    </motion.div>
   )
 }
+
+export default Preloader

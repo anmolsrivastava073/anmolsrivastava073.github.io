@@ -1,63 +1,31 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: 'class',
   content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    './index.html',
+    './src/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
     extend: {
       colors: {
-        apple: {
-          black: '#000000',
-          dark: '#0a0a0c',
-          graphite: '#161617',
-          card: 'rgba(22, 22, 24, 0.72)',
-          border: 'rgba(255, 255, 255, 0.08)',
-          borderHover: 'rgba(255, 255, 255, 0.18)',
-          text: '#f5f5f7',
-          subtext: '#86868b',
-          dim: '#6e6e73',
-          blue: '#2997ff',
-          blueHover: '#147ce5',
-          gold: '#e3c99b',
-          titanium: '#8e8e93',
-        },
+        base: '#09090b',          // Deep zinc
+        surface: '#121215',       // Clean card surface
+        surfaceHover: '#18181b',  // Card hover
+        border: '#27272a',        // Clean zinc border
+        borderHover: '#3f3f46',   // Hover border
+        accent: '#3b82f6',        // Classic clean blue / or clean white
+        accentHover: '#60a5fa',
+        textMain: '#fafafa',      // High contrast crisp text
+        textMuted: '#a1a1aa',     // Secondary text
+        textDim: '#71717a',       // Tertiary / caption text
       },
       fontFamily: {
-        sans: [
-          '-apple-system',
-          'BlinkMacSystemFont',
-          '"SF Pro Display"',
-          '"SF Pro Text"',
-          '"SF Pro"',
-          'Inter',
-          '"Helvetica Neue"',
-          'Helvetica',
-          'Arial',
-          'sans-serif',
-        ],
-        mono: [
-          '"SF Mono"',
-          '"JetBrains Mono"',
-          'ui-monospace',
-          'Menlo',
-          'Monaco',
-          'monospace',
-        ],
-      },
-      letterSpacing: {
-        tighter: '-0.04em',
-        tight: '-0.025em',
-        normal: '0em',
-        wide: '0.04em',
-        wider: '0.08em',
-        widest: '0.16em',
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        appleCard: '0 20px 40px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.08)',
-        appleGlow: '0 0 50px -10px rgba(41, 151, 255, 0.25)',
-        appleSpecular: 'inset 0 1px 0 0 rgba(255, 255, 255, 0.15)',
+        'subtle': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+        'card': '0 4px 20px -2px rgba(0, 0, 0, 0.5)',
+        'card-hover': '0 10px 30px -4px rgba(0, 0, 0, 0.7)',
       },
     },
   },
