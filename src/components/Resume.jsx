@@ -13,30 +13,17 @@ import { ScrollReveal } from '../utils/animations.jsx'
 const RESUME = { img: '/photos/anmolfinalres.png', title: 'Curriculum Vitae — Anmol Srivastava', issuer: 'Official Engineering Document' }
 
 const certDetails = [
-<<<<<<< Updated upstream
-  { img: '/photos/ibmjava.png', title: 'IBM Java Developer Professional Certification', issuer: 'IBM' },
-  { img: '/photos/googleaicert.png', title: 'Google AI Professional Certification', issuer: 'Google' },
-  { img: '/photos/npteljava.png', title: 'Programming in Java', issuer: 'NPTEL' },
-  { img: '/photos/npteldsa.png', title: 'Data Structures Algorithms using Java', issuer: 'NPTEL' },
-  { img: '/photos/jscert.png', title: 'JavaScript Basics', issuer: 'HackerRank' },
-  { img: '/photos/genai.png', title: 'Generative AI & LLMs', issuer: 'Coursera' },
-  { img: '/photos/sqlcert.png', title: 'SQL & Relational Databases', issuer: 'HackerRank' },
-  { img: '/photos/pythoncert.png', title: 'Python Programming', issuer: 'HackerRank' },
-  { img: '/photos/javacert.png', title: 'Core Java Programming', issuer: 'HackerRank' },
-  { img: '/photos/jvcert.png', title: 'Java Development', issuer: 'Heriot Watt University' },
-  { img: '/photos/jvoops.png', title: 'Object-Oriented Programming in Java', issuer: 'Codio' },
-=======
   { num: '01', img: '/photos/ibmjava.png', title: 'IBM Java Developer Professional Certification', issuer: 'IBM', domain: 'Java Development' },
   { num: '02', img: '/photos/googleaicert.png', title: 'Google AI Professional Certification', issuer: 'Google', domain: 'Artificial Intelligence' },
-  { num: '03', img: '/photos/npteldsa.png', title: 'Data Structures & Algorithms using Java', issuer: 'NPTEL', domain: 'Algorithms & Core Java' },
-  { num: '04', img: '/photos/jscert.png', title: 'JavaScript Basics Certification', issuer: 'HackerRank', domain: 'Web Engineering' },
-  { num: '05', img: '/photos/genai.png', title: 'Generative AI & Large Language Models', issuer: 'Coursera', domain: 'AI Architecture' },
-  { num: '06', img: '/photos/sqlcert.png', title: 'SQL & Relational Databases', issuer: 'HackerRank', domain: 'Database Systems' },
-  { num: '07', img: '/photos/pythoncert.png', title: 'Python Programming', issuer: 'HackerRank', domain: 'Scripting & Pipelines' },
-  { num: '08', img: '/photos/javacert.png', title: 'Core Java Programming', issuer: 'HackerRank', domain: 'Enterprise Java' },
-  { num: '09', img: '/photos/jvcert.png', title: 'Java Development', issuer: 'Heriot Watt University', domain: 'Software Architecture' },
-  { num: '10', img: '/photos/jvoops.png', title: 'Object-Oriented Programming in Java', issuer: 'Codio', domain: 'Software Paradigms' },
->>>>>>> Stashed changes
+  { num: '03', img: '/photos/npteljava.png', title: 'Programming in Java', issuer: 'NPTEL', domain: 'Core Java' },
+  { num: '04', img: '/photos/npteldsa.png', title: 'Data Structures & Algorithms using Java', issuer: 'NPTEL', domain: 'Algorithms & Core Java' },
+  { num: '05', img: '/photos/jscert.png', title: 'JavaScript Basics Certification', issuer: 'HackerRank', domain: 'Web Engineering' },
+  { num: '06', img: '/photos/genai.png', title: 'Generative AI & Large Language Models', issuer: 'Coursera', domain: 'AI Architecture' },
+  { num: '07', img: '/photos/sqlcert.png', title: 'SQL & Relational Databases', issuer: 'HackerRank', domain: 'Database Systems' },
+  { num: '08', img: '/photos/pythoncert.png', title: 'Python Programming', issuer: 'HackerRank', domain: 'Scripting & Pipelines' },
+  { num: '09', img: '/photos/javacert.png', title: 'Core Java Programming', issuer: 'HackerRank', domain: 'Enterprise Java' },
+  { num: '10', img: '/photos/jvcert.png', title: 'Java Development', issuer: 'Heriot Watt University', domain: 'Software Architecture' },
+  { num: '11', img: '/photos/jvoops.png', title: 'Object-Oriented Programming in Java', issuer: 'Codio', domain: 'Software Paradigms' },
 ]
 
 const gallery = [RESUME, ...certDetails]
@@ -83,56 +70,10 @@ export default function Resume() {
               07 / Credentials &amp; Documentation
             </span>
             <span className="font-mono text-xs text-[#86868b]">
-              Curriculum Vitae &middot; 9 Verified Certifications
+              Curriculum Vitae &middot; {certDetails.length} Verified Certifications
             </span>
           </div>
 
-<<<<<<< Updated upstream
-          <div className="overflow-hidden py-1 [container-type:inline-size]">
-            <motion.div
-              className="flex w-max"
-              animate={{ x: ['0%', '-50%'] }}
-              transition={{ duration: certDetails.length * 4, ease: 'linear', repeat: Infinity }}
-            >
-              {[...certDetails, ...certDetails].map((cert, index) => (
-                <div
-                  key={index}
-                  aria-hidden={index >= certDetails.length}
-                  className="shrink-0 pr-4 w-[calc((100cqw+1rem)/2)] sm:w-[calc((100cqw+1rem)/3)] lg:w-[calc((100cqw+1rem)/4)]"
-                >
-                  <div
-                    onClick={() => openModal(cert.img, cert.title)}
-                    className="p-3 rounded-lg bg-[#121215] border border-zinc-800 hover:border-indigo-500/60 transition-colors cursor-pointer group flex flex-col justify-between h-full"
-                  >
-                    <div className="relative aspect-[4/3] rounded overflow-hidden bg-white p-2 flex items-center justify-center mb-3">
-                      <img
-                        src={cert.img}
-                        className="w-full h-full object-contain filter group-hover:scale-105 transition-transform duration-300"
-                        alt={cert.title}
-                      />
-                      <div className="absolute inset-0 bg-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                        <span className="px-2 py-1 rounded bg-zinc-950 text-indigo-400 font-mono text-[10px] font-bold border border-indigo-500/40">
-                          VIEW
-                        </span>
-                      </div>
-                    </div>
-
-                    <div>
-                      <h5 className="font-bold text-xs text-zinc-200 group-hover:text-indigo-400 transition-colors line-clamp-1">
-                        {cert.title}
-                      </h5>
-                      <div className="text-[10px] font-mono text-zinc-500 mt-1">
-                        {cert.issuer}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-
-=======
           <div className="max-w-3xl mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
               Verified engineering credentials &amp; official documentation.
@@ -174,13 +115,13 @@ export default function Resume() {
             </div>
           </div>
 
-          {/* EDITORIAL CREDENTIALS ARCHIVE INDEX (No promotional cards!) */}
+          {/* EDITORIAL CREDENTIALS ARCHIVE INDEX */}
           <div>
             <div className="flex items-center justify-between border-b border-white/[0.1] pb-3 mb-4">
               <span className="font-mono text-xs uppercase tracking-wider text-white font-semibold">
                 Verified Certification Registry
               </span>
-              <span className="font-mono text-[11px] text-[#86868b]">9 Certified Records</span>
+              <span className="font-mono text-[11px] text-[#86868b]">{certDetails.length} Certified Records</span>
             </div>
 
             <div className="divide-y divide-white/[0.08] border-b border-white/[0.08]">
@@ -287,7 +228,6 @@ export default function Resume() {
             )}
           </AnimatePresence>
         </ScrollReveal>
->>>>>>> Stashed changes
       </div>
     </section>
   )
