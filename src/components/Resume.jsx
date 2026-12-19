@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { FaDownload, FaEye, FaAward, FaXmark } from 'react-icons/fa6'
 
 const certDetails = [
+  { img: '/photos/ibmjava.png', title: 'IBM Java Developer Professional Certification', issuer: 'IBM' },
   { img: '/photos/googleaicert.png', title: 'Google AI Professional Certification', issuer: 'Google' },
   { img: '/photos/npteljava.png', title: 'Programming in Java', issuer: 'NPTEL' },
   { img: '/photos/npteldsa.png', title: 'Data Structures Algorithms using Java', issuer: 'NPTEL' },
