@@ -73,7 +73,7 @@ function Contact() {
   const socialLinks = [
     {
       icon: FaGithub,
-      link: 'https://github.com/Anmol-Srivastava-073',
+      link: 'https://github.com/anmolsrivastava073',
       name: 'GitHub',
     },
     {
@@ -101,7 +101,7 @@ function Contact() {
   return (
     <section
       id="contact"
-      className="py-28 px-6 border-t border-zinc-800 bg-[#050507]"
+      className="py-20 sm:py-28 px-4 sm:px-6 border-t border-zinc-800 bg-[#050507]"
     >
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-12 gap-12">

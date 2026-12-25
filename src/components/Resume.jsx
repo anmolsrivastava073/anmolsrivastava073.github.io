@@ -30,7 +30,7 @@ function Resume() {
   }
 
   return (
-    <section id="resume" className="py-28 px-6 border-t border-zinc-800 bg-[#050507]">
+    <section id="resume" className="py-20 sm:py-28 px-4 sm:px-6 border-t border-zinc-800 bg-[#050507]">
       <div className="max-w-6xl mx-auto">
         
         {/* Section Header */}
@@ -51,7 +51,7 @@ function Resume() {
           
           <button 
             onClick={() => openModal('/photos/anmolfinalres.png', 'Anmol Srivastava - Resume')}
-            className="p-8 rounded-lg bg-[#121215] border border-zinc-800 hover:border-indigo-500/60 transition-colors text-left flex flex-col justify-between h-48 cursor-pointer w-full group"
+            className="p-5 sm:p-8 rounded-lg bg-[#121215] border border-zinc-800 hover:border-indigo-500/60 transition-colors text-left flex flex-col justify-between min-h-[11rem] sm:h-48 cursor-pointer w-full group"
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-zinc-500 text-xs">&gt; view resume.pdf</span>
@@ -73,7 +73,7 @@ function Resume() {
             href="/photos/AnmolResume.docx"
             target="_blank"
             rel="noreferrer"
-            className="p-8 rounded-lg bg-[#121215] border border-zinc-800 hover:border-emerald-500/60 transition-colors text-left flex flex-col justify-between h-48 group"
+            className="p-5 sm:p-8 rounded-lg bg-[#121215] border border-zinc-800 hover:border-emerald-500/60 transition-colors text-left flex flex-col justify-between min-h-[11rem] sm:h-48 group"
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-zinc-500 text-xs">&gt; download resume.docx</span>
@@ -113,7 +113,7 @@ function Resume() {
                 <div
                   key={index}
                   aria-hidden={index >= certDetails.length}
-                  className="shrink-0 pr-4 w-[calc((100cqw+1rem)/2)] sm:w-[calc((100cqw+1rem)/3)] lg:w-[calc((100cqw+1rem)/4)]"
+                  className="shrink-0 pr-4 w-[calc(100cqw+1rem)] sm:w-[calc((100cqw+1rem)/2)] md:w-[calc((100cqw+1rem)/3)] lg:w-[calc((100cqw+1rem)/4)]"
                 >
                   <div
                     onClick={() => openModal(cert.img, cert.title)}

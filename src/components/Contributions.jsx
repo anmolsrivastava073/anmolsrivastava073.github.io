@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { FaGithub } from 'react-icons/fa6'
 import { SiLeetcode } from 'react-icons/si'
 import { fetchGitHubContributions, calculateAnalytics } from '../utils/githubData'
+import PolarCommitRing from './PolarCommitRing'
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const DAY_LABELS = ['', 'Mon', '', 'Wed', '', 'Fri', '']
@@ -54,6 +55,7 @@ function Contributions() {
   const [loading, setLoading] = useState(true)
   const [hoveredDay, setHoveredDay] = useState(null)
   const [selectedYear, setSelectedYear] = useState('2026')
+  const [githubView, setGithubView] = useState('heatmap')
   const [activePlatform, setActivePlatform] = useState('github')
   const [leetcodeFailed, setLeetcodeFailed] = useState(false)
 
@@ -137,28 +139,57 @@ function Contributions() {
         {/* Content Container */}
         {isGitHub ? (
           <div className="p-6 rounded-xl bg-[#121215] border border-zinc-800 shadow-lg">
-            <div className="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-zinc-800">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-zinc-800">
               <div className="text-xs text-zinc-400 font-mono">Public commit history</div>
 
-              <div className="flex items-center gap-1 bg-[#09090b] p-1 rounded-lg border border-zinc-800">
-                {['2026', '2025'].map((year) => (
-                  <button
-                    key={year}
-                    onClick={() => setSelectedYear(year)}
-                    className={`px-3 py-1 text-xs font-mono rounded-md transition-colors ${
-                      selectedYear === year
-                        ? 'bg-zinc-800 text-zinc-100 font-semibold shadow-sm'
-                        : 'text-zinc-500 hover:text-zinc-300'
-                    }`}
-                  >
-                    {year}
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center gap-1 bg-[#09090b] p-1 rounded-lg border border-zinc-800">
+                  {[
+                    { id: 'heatmap', label: 'Heatmap' },
+                    { id: 'ring', label: 'Sonar Ring' },
+                  ].map((view) => (
+                    <button
+                      key={view.id}
+                      onClick={() => setGithubView(view.id)}
+                      className={`px-3 py-1 text-xs font-mono rounded-md transition-colors ${
+                        githubView === view.id
+                          ? 'bg-zinc-800 text-zinc-100 font-semibold shadow-sm'
+                          : 'text-zinc-500 hover:text-zinc-300'
+                      }`}
+                    >
+                      {view.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-1 bg-[#09090b] p-1 rounded-lg border border-zinc-800">
+                  {['2026', '2025'].map((year) => (
+                    <button
+                      key={year}
+                      onClick={() => setSelectedYear(year)}
+                      className={`px-3 py-1 text-xs font-mono rounded-md transition-colors ${
+                        selectedYear === year
+                          ? 'bg-zinc-800 text-zinc-100 font-semibold shadow-sm'
+                          : 'text-zinc-500 hover:text-zinc-300'
+                      }`}
+                    >
+                      {year}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
             {loading ? (
               <p className="py-12 text-center text-xs text-zinc-500 font-mono">Loading contributions...</p>
+            ) : githubView === 'ring' ? (
+              <div className="py-4">
+                <PolarCommitRing
+                  year={selectedYear}
+                  contributions={data?.rawContributions}
+                  totalByYear={data?.totalByYear}
+                />
+              </div>
             ) : weeks.length === 0 ? (
               <p className="py-12 text-center text-xs text-zinc-500 font-mono">
                 Contributions could not be loaded right now.

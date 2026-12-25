@@ -20,7 +20,7 @@ function About() {
   }
 
   return (
-    <section id="about" className="py-28 px-6 border-t border-zinc-800 bg-[#050507]">
+    <section id="about" className="py-20 sm:py-28 px-4 sm:px-6 border-t border-zinc-800 bg-[#050507]">
       <div className="max-w-6xl mx-auto">
         
         {/* Section Header */}

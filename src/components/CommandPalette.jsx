@@ -38,8 +38,8 @@ function CommandPalette({ isOpen, onClose }) {
           label: 'Copy Email Address', 
           icon: Mail, 
           action: () => {
-            navigator.clipboard.writeText('anmolsriv073@gmail.com')
-            alert('Email copied: anmolsriv073@gmail.com')
+            navigator.clipboard?.writeText('anmolsrivastava073@gmail.com')
+            onClose()
           } 
         },
         { 

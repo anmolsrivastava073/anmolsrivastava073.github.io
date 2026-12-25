@@ -26,17 +26,26 @@ export async function fetchGitHubContributions(username = 'anmolsrivastava073') 
 
 export function calculateAnalytics(contributions, totalByYear = {}) {
   // Sort chronologically
-  const sorted = [...contributions].sort((a, b) => new Date(a.date) - new Date(b.date))
+  const sorted = [...contributions].sort((a, b) => new Date(`${a.date}T00:00:00`) - new Date(`${b.date}T00:00:00`))
 
   // Past 365 days
   const last365 = sorted.slice(-365)
+
+  if (last365.length === 0) {
+    return {
+      rawContributions: sorted,
+      last365: [],
+      weeks: [],
+      totalByYear
+    }
+  }
 
   // Calculate weeks grid: 53 columns x 7 rows
   const weeks = []
   let currentWeek = []
 
-  // Align day of week for start date
-  const firstDate = new Date(last365[0].date)
+  // Align day of week for start date (parse as local time so date never shifts)
+  const firstDate = new Date(`${last365[0].date}T00:00:00`)
   const startDay = firstDate.getDay() // 0 = Sun
 
   for (let i = 0; i < startDay; i++) {

@@ -13,7 +13,7 @@ const navItems = [
   { id: 'contact', label: 'Contact' },
 ]
 
-function Navbar({ onOpenPalette }) {
+function Navbar({ onOpenPalette, ready = true }) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -33,9 +33,9 @@ function Navbar({ onOpenPalette }) {
     <>
       {/* Navbar */}
       <motion.nav
-        initial={{ y: -60, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.4 }}
+        initial={{ y: -24, opacity: 0 }}
+        animate={ready ? { y: 0, opacity: 1 } : { y: -24, opacity: 0 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed top-0 left-0 right-0 z-40 px-6 py-3.5 transition-all duration-300 ${
           scrolled
             ? 'backdrop-blur-xl border-b border-white/[0.06] shadow-sm'

@@ -12,7 +12,7 @@ function Experience() {
   })
 
   return (
-    <section id="experience" ref={containerRef} className="py-28 px-6 border-t border-zinc-800 bg-[#050507] relative">
+    <section id="experience" ref={containerRef} className="py-20 sm:py-28 px-4 sm:px-6 border-t border-zinc-800 bg-[#050507] relative">
       <div className="max-w-5xl mx-auto">
         
         {/* Section Header */}

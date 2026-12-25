@@ -36,7 +36,7 @@ function ProjectRow({ project, index }) {
   return (
     <motion.div 
       ref={rowRef}
-      className={`group relative py-16 md:py-24 flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-8 md:gap-0`}
+      className={`group relative py-12 md:py-24 flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-6 md:gap-0`}
     >
       {/* 1. Image Container (Updated to fit image perfectly) */}
       <motion.div
@@ -66,7 +66,7 @@ function ProjectRow({ project, index }) {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-10%" }}
-          className="p-8 md:p-10 rounded-2xl bg-[#0d0d10]/95 backdrop-blur-2xl border border-white/5 shadow-2xl group-hover:border-indigo-500/30 transition-colors duration-700"
+          className="p-5 sm:p-8 md:p-10 rounded-2xl bg-[#0d0d10]/95 backdrop-blur-2xl border border-white/5 shadow-2xl group-hover:border-indigo-500/30 transition-colors duration-700"
         >
           
           <motion.div variants={itemVariants} className="flex gap-2 flex-wrap mb-5">

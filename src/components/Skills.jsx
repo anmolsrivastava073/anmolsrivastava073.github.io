@@ -48,7 +48,7 @@ function Skills() {
     : skills.filter(g => g.category === selectedCategory)
 
   return (
-    <section id="skills" className="py-28 px-6 border-t border-zinc-800 bg-[#050507]">
+    <section id="skills" className="py-20 sm:py-28 px-4 sm:px-6 border-t border-zinc-800 bg-[#050507]">
       <div className="max-w-6xl mx-auto">
 
         {/* Section Header */}
